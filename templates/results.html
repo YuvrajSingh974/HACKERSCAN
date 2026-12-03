@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Scan Report — HackerScan{% endblock %}
+{% block content %}
+<section class="page wrap">
+  <a href="/dashboard" class="back-link">← BACK TO DASHBOARD</a>
+  <div class="page-heading report-heading"><div><div class="eyebrow">ASSESSMENT REPORT / #{{ scan.id }}</div><h1>Scan results<span>.</span></h1><p class="domain">{{ scan.target }}</p></div><span class="risk {{ scan.risk|lower }} large">{{ scan.risk }} RISK</span></div>
+  <div class="report-top">
+    <div class="score-card"><small>HEURISTIC SECURITY SCORE</small><div class="score">{{ scan.score }}<em>/100</em></div><div class="score-track"><i style="width:{{ scan.score }}%"></i></div><p>Based only on the passive checks performed in this report.</p></div>
+    <div class="report-summary"><small>ASSESSMENT SUMMARY</small><h2>{{ scan.findings|length }} observations</h2><p>Review each item below, confirm whether it applies to your application, and prioritize remediation based on your environment.</p><a href="/#scanner" class="outline-btn">RUN ANOTHER SCAN ↗</a></div>
+  </div>
+  <div class="findings-head"><div><div class="eyebrow">DETAILED ANALYSIS</div><h2>Findings & recommendations</h2></div><span class="live-tag">PASSIVE SCAN</span></div>
+  <div class="finding-list">
+  {% for f in scan.findings %}<article class="finding">
+    <div class="finding-top"><div><span class="risk {{ f.severity|lower }}">{{ f.severity }}</span><h3>{{ f.title }}</h3></div><span class="finding-no">F-{{ "%02d"|format(loop.index) }}</span></div>
+    <p>{{ f.detail }}</p><div class="fix"><b>RECOMMENDED ACTION</b><p>{{ f.fix }}</p></div>
+  </article>{% endfor %}
+  </div>
+  <p class="disclaimer">A finding is an observation, not always a confirmed vulnerability. Manual verification is required. This report does not test application logic, authenticated areas, SQL injection, XSS, IDOR, or other exploitability.</p>
+</section>
+{% endblock %}

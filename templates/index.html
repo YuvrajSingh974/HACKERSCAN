@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block title %}HackerScan — Website Security Scanner{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="eyebrow"><i></i> WEB SECURITY ASSESSMENT PLATFORM</div>
+  <h1>Find the gaps.<br><span>Secure your web.</span></h1>
+  <p class="hero-copy">A clear view of your website's security posture. Check essential security configurations and understand what to improve.</p>
+  <div class="scan-card" id="scanner">
+    <label for="targetUrl">TARGET WEBSITE</label>
+    <div class="url-row"><span>↗</span><input id="targetUrl" type="url" placeholder="https://your-authorized-domain.com"><button id="scanBtn">START SCAN <b>→</b></button></div>
+    <label class="consent"><input type="checkbox" id="authorized"> I own this website or have explicit permission to assess it.</label>
+    <div id="scanMessage" class="message"></div>
+    <div class="scan-note"><span class="pulse"></span> PASSIVE CHECKS · NO EXPLOIT PAYLOADS · NO BRUTE FORCE</div>
+  </div>
+  <div class="hero-meta"><span>01 / CONFIGURATION</span><span>02 / FINDINGS</span><span>03 / REMEDIATION</span></div>
+</section>
+<section class="features wrap">
+  <div class="section-head"><div><div class="eyebrow">WHAT WE CHECK</div><h2>Security, made visible.</h2></div><p>Start with practical checks that help reveal common website security configuration gaps.</p></div>
+  <div class="feature-grid">
+    <article class="feature"><div class="feature-icon">⌁</div><h3>HTTPS & TLS</h3><p>Review secure transport and certificate validation.</p><small>01 / ENCRYPTION</small></article>
+    <article class="feature"><div class="feature-icon">▤</div><h3>Security Headers</h3><p>Inspect browser security headers and policy controls.</p><small>02 / RESPONSE POLICY</small></article>
+    <article class="feature"><div class="feature-icon">◈</div><h3>Cookie Flags</h3><p>Review Secure, HttpOnly and SameSite attributes when cookies are set.</p><small>03 / SESSION SAFETY</small></article>
+    <article class="feature"><div class="feature-icon">⌘</div><h3>Information Exposure</h3><p>Identify basic server banner disclosure and response issues.</p><small>04 / CONFIGURATION</small></article>
+  </div>
+</section>
+<section class="bottom-cta wrap"><div><div class="eyebrow">YOUR NEXT STEP</div><h2>Know what to fix.<br><span>Then make it stronger.</span></h2></div><a href="/dashboard" class="outline-btn">OPEN DASHBOARD ↗</a></section>
+{% endblock %}

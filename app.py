@@ -24,7 +24,7 @@ def init_db():
                 created_at TEXT NOT NULL
             )
         """)
-
+init_db()
 @app.route("/")
 def home():
     return render_template("index.html")
@@ -78,5 +78,4 @@ def health():
     return jsonify({"status": "ok", "app": "HackerScan"})
 
 if __name__ == "__main__":
-    init_db()
     app.run(host="127.0.0.1", port=5000, debug=True)
